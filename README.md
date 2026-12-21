@@ -9,7 +9,7 @@ Backend REST para criar, consultar, filtrar, editar, concluir e excluir tarefas.
 
 ## Instalação e execução
 
-No PowerShell, a partir da pasta do projeto:
+#### Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -18,10 +18,29 @@ py -m pip install -r requirements.txt
 py -m uvicorn app.main:app --reload
 ```
 
-O banco `taskflow.db` é criado automaticamente na pasta do projeto. Para usar outro caminho, defina `TASKFLOW_DB_PATH` antes de iniciar a API. No PowerShell, a variável vale apenas para a sessão atual:
+#### Linux
+
+Na pasta do projeto:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
+```
+
+O banco `taskflow.db` é criado automaticamente na pasta do projeto. Para usar outro caminho, defina `TASKFLOW_DB_PATH` antes de iniciar a API. A variável vale apenas para a sessão atual do terminal.
+
+No PowerShell:
 
 ```powershell
 $env:TASKFLOW_DB_PATH = Join-Path $PWD "dados\taskflow.db"
+```
+
+No Linux:
+
+```bash
+export TASKFLOW_DB_PATH="$PWD/dados/taskflow.db"
 ```
 
 Documentação interativa: <http://127.0.0.1:8000/docs>
