@@ -1,0 +1,5 @@
+# Framework web usado para construir a API e validar requisições.
+fastapi>=0.115,<1.0
+
+# Servidor ASGI usado para executar a aplicação em desenvolvimento e produção.
+uvicorn[standard]>=0.30,<1.0
